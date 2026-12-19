@@ -1,0 +1,46 @@
+module FedLearn {
+  typedef sequence<double> WeightSeq;
+  typedef sequence<double> FeatureSeq;
+
+  struct ModelUpdate {
+    long      clientId;
+    long      round;
+    WeightSeq weights;
+    long      nbSamples;
+    double    localAccuracy;
+  };
+
+  struct Diagnosis {
+    boolean malignant;
+    double  probability;
+    long    modelRound;
+  };
+
+  struct Patient {
+    long       id;
+    FeatureSeq features;
+    boolean    malignant;
+  };
+
+  exception RoundClosed    { long currentRound; };
+  exception UnknownClient  { long clientId; };
+  exception InvalidPatient { long id; long testSize; };
+
+  interface ClientCallback {
+    oneway void roundFinished(in long newRound, in double globalAccuracy);
+    oneway void trainingFinished(in long totalRounds, in double finalAccuracy);
+    boolean ping();                       // heartbeat : synchrone, avec reponse
+  };
+
+  interface Aggregator {
+    long      register(in string name, in ClientCallback cb);
+    WeightSeq getGlobalModel(out long round);
+    void      submitUpdate(in ModelUpdate u)
+                raises (RoundClosed, UnknownClient);
+    string    getStatus();
+
+    long      getTestSize();
+    Patient   getTestPatient(in long id) raises (InvalidPatient);
+    Diagnosis predict(in FeatureSeq features);
+  };
+};

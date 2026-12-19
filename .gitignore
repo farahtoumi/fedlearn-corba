@@ -1,0 +1,15 @@
+# Code généré à partir de l'IDL (à régénérer avec idlj / omniidl)
+client/FedLearn/
+hello/Hello/
+serveur/FedLearn/
+serveur/FedLearn__POA/
+hello/Hello__POA/
+*_idl.py
+*.class
+__pycache__/
+
+# Fichiers produits à l'exécution
+serveur/model.npy
+serveur/model_state.json
+serveur/results.csv
+omnilog/

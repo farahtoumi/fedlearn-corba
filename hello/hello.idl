@@ -1,0 +1,5 @@
+module Hello {
+  interface Greeter {
+    string sayHello(in string name);
+  };
+};

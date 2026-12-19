@@ -1,0 +1,3 @@
+# installer omniORBpy via conda-forge (absent de pip et des paquets Ubuntu)
+# conda create -n corba -c conda-forge python=3.12 omniorbpy omniorb numpy
+numpy
